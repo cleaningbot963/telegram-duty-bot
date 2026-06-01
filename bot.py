@@ -285,13 +285,23 @@ async def duty(message: types.Message):
 
     # 📅 Дежурство
     elif message.text == "📅 Дежурство":
+
+        if days_left == 1:
+            days_text = "остался 1 день"
+        else:
+            days_text = f"осталось {days_left} дня"
+
         if str(message.from_user.id) == current_user_id:
-            days_left = 3 - (day % 3)
-            await message.answer("🧹 Сегодня дежуришь ТЫ 😎")
+             await message.answer(
+                f"🧹 Сегодня дежуришь ТЫ 😎\n"
+                f"⏳ До смены {days_text}"
+            )
         else:
             name = users_db[current_user_id]["name"]
-            days_left = 3 - (day % 3)
-            await message.answer(f"🧹 Сегодня дежурит: {name}")
+            await message.answer(
+                f"🧹 Сегодня дежурит: {name}\n"
+                f"⏳ До смены {days_text}"
+            )
 
     # 📊 Очередь
     elif message.text == "📊 Очередь":
